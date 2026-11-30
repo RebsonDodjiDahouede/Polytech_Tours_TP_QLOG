@@ -88,8 +88,11 @@ cy.contains('[data-cy="players-table"] tbody tr', 'Jean Dupont')
 
 
 /*
-//venv\Scripts\Activate.ps1
-//uvicorn app.main:app --reload --port 8000
-//npm run dev
-//npx cypress open
+venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --port 8000
+npm run dev
+npx cypress open
+|------|-------|--------------|
+| **Administrateur** | `admin@padel.com` | `Admin@2025!` |
+| **Joueur** | `joueur@padel.com` | `Joueur@2025!` | 
 */

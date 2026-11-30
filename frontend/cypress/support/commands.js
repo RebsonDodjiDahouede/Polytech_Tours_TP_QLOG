@@ -57,6 +57,19 @@ Cypress.Commands.add('pageAdmin', (email, password) => {
 
 //MATCHS
 
+//Commandes de création
+Cypress.Commands.add('CreationMatch', (date, heure, court, equipe1, equipe2) => {
+  cy.contains('button','+ Nouveau match').click();
+
+  cy.get('[data-cy="m-date"]').type(date)
+  cy.get('[data-cy="m-time"]').type(heure)
+  cy.get('[data-cy="m-court"]').clear() //On clear le 1
+  cy.get('[data-cy="m-court"]').type(court)
+  cy.get('[data-cy="m-team1"]').select(equipe1)
+  cy.get('[data-cy="m-team2"]').select(equipe2)
+  cy.get('[data-cy="m-submit"]').click()
+  })
+
 //Commandes de suppressions
 Cypress.Commands.add('suppressionMatchPrecis', (nom, entreprise,date) => {
     //Il faut connaitre le nom l'entreprise et la date précise (sous forme de texte avec l'heure en plus)
@@ -84,7 +97,7 @@ Cypress.Commands.add('suppressionMatchsEntreprise', (entreprise) => {
   })
 
 //Suppression de tous les matchs
-Cypress.Commands.add('suppressionMatchs', () => {
+Cypress.Commands.add('suppressionTousLesMatchs', () => {
     cy.get(`[data-cy="match-row"]`).find('[data-cy=m-delete]').then(($lignes) => {
       for (let row = 0; row < $lignes.length; row++) {
         cy.get(`[data-cy="match-row"]`).first().find('[data-cy=m-delete]').click();
