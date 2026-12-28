@@ -1,0 +1,14 @@
+{
+  "joueur": {
+    "email": "joueur@padel.com",
+    "password": "Joueur@2025!"
+  },
+  "admin": {
+    "email": "admin@padel.com",
+    "password": "Admin@2025!"
+  },
+  "invalide": {
+    "email": "joueur@padel.com",
+    "password": "Joueur@2025"
+  }
+}
